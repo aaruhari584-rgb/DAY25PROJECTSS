@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Form</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f2f2f2;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            width:330px;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+
+        h2{
+            text-align:center;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            box-sizing:border-box;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            margin-top:15px;
+            background:blue;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        #error{
+            color:red;
+            margin-top:10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Checkout Form</h2>
+
+<form id="myForm">
+
+<input type="text" id="address" placeholder="Enter Address">
+
+<input type="tel" id="phone" placeholder="Enter Phone Number">
+
+<input type="text" id="pincode" placeholder="Enter Pincode">
+
+<p id="error"></p>
+
+<button type="submit">Place Order</button>
+
+</form>
+
+</div>
+
+<script>
+
+document.getElementById("myForm").addEventListener("submit",function(event){
+
+event.preventDefault();
+
+let address=document.getElementById("address").value;
+let phone=document.getElementById("phone").value;
+let pincode=document.getElementById("pincode").value;
+let error=document.getElementById("error");
+
+if(address.trim()==""){
+    error.innerHTML="Please enter your address";
+}
+else if(phone.trim()==""){
+    error.innerHTML="Please enter your phone number";
+}
+else if(pincode.trim()==""){
+    error.innerHTML="Please enter your pincode";
+}
+else{
+    error.innerHTML="";
+    alert("Order Placed Successfully");
+}
+
+});
+
+</script>
+
+</body>
+</html>

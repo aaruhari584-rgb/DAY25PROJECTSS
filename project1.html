@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form Validation</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f2f2f2;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            width:320px;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+
+        h2{
+            text-align:center;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            box-sizing:border-box;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            margin-top:15px;
+            background:blue;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        #error{
+            color:red;
+            margin-top:10px;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Login Form</h2>
+
+<form id="myForm">
+
+<input type="text" id="username" placeholder="Enter Username">
+
+<input type="password" id="password" placeholder="Enter Password">
+
+<p id="error"></p>
+
+<button type="submit">Login</button>
+
+</form>
+
+</div>
+
+<script>
+
+document.getElementById("myForm").addEventListener("submit",function(event){
+
+event.preventDefault();
+
+let username=document.getElementById("username").value;
+let password=document.getElementById("password").value;
+let error=document.getElementById("error");
+
+if(username.trim()==""){
+    error.innerHTML="Please enter your username";
+}
+
+else if(username.length<4){
+    error.innerHTML="Username must be at least 4 characters";
+}
+
+else if(password.trim()==""){
+    error.innerHTML="Please enter your password";
+}
+
+else if(password.length<8){
+    error.innerHTML="Password must be at least 8 characters";
+}
+
+else{
+    error.innerHTML="";
+    alert("Login Successful");
+}
+
+});
+
+</script>
+
+</body>
+</html>

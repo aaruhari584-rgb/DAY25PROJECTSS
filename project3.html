@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Admission Form</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f2f2f2;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            width:320px;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+
+        h2{
+            text-align:center;
+        }
+
+        input,select{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            box-sizing:border-box;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            margin-top:15px;
+            background:blue;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        #error{
+            color:red;
+            margin-top:10px;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Student Admission Form</h2>
+
+<form id="myForm">
+
+<input type="text" id="name" placeholder="Enter Name">
+
+<input type="number" id="age" placeholder="Enter Age">
+
+<select id="course">
+    <option value="">Select Course</option>
+    <option value="B.Com">B.Com</option>
+    <option value="B.Sc">B.Sc</option>
+    <option value="BCA">BCA</option>
+    <option value="BBA">BBA</option>
+</select>
+
+<p id="error"></p>
+
+<button type="submit">Submit</button>
+
+</form>
+
+</div>
+
+<script>
+
+document.getElementById("myForm").addEventListener("submit", function(event){
+
+event.preventDefault();
+
+let name = document.getElementById("name").value;
+let age = document.getElementById("age").value;
+let course = document.getElementById("course").value;
+let error = document.getElementById("error");
+
+if(name.trim() == ""){
+    error.innerHTML = "Please enter your name";
+}
+else if(age.trim() == ""){
+    error.innerHTML = "Please enter your age";
+}
+else if(age < 18){
+    error.innerHTML = "Age must be 18 or above";
+}
+else if(course == ""){
+    error.innerHTML = "Please select your course";
+}
+else{
+    error.innerHTML = "";
+    alert("Admission Successful");
+}
+
+});
+
+</script>
+
+</body>
+</html>

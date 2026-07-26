@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Form</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f2f2f2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:330px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+h2{
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin-top:15px;
+    background:blue;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+#error{
+    color:red;
+    margin-top:10px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h2>Registration Form</h2>
+
+<form id="myForm">
+
+<input type="text" id="name" placeholder="Enter Name">
+
+<input type="email" id="email" placeholder="Enter Email">
+
+<input type="tel" id="phone" placeholder="Enter Phone Number">
+
+<input type="password" id="password" placeholder="Enter Password">
+
+<p id="error"></p>
+
+<button type="submit">Register</button>
+
+</form>
+
+</div>
+
+<script>
+
+document.getElementById("myForm").addEventListener("submit",function(event){
+
+event.preventDefault();
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+let phone=document.getElementById("phone").value;
+let password=document.getElementById("password").value;
+
+let error=document.getElementById("error");
+
+if(name.trim()==""){
+    error.innerHTML="Please enter your name";
+}
+
+else if(email.trim()==""){
+    error.innerHTML="Please enter your email";
+}
+
+else if(phone.trim()==""){
+    error.innerHTML="Please enter your phone number";
+}
+
+else if(password.trim()==""){
+    error.innerHTML="Please enter your password";
+}
+
+else{
+    error.innerHTML="";
+    alert("Registration Successful");
+}
+
+});
+
+</script>
+
+</body>
+</html>
